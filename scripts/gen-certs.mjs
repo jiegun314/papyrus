@@ -16,6 +16,7 @@
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
+import { hostname } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -47,8 +48,21 @@ if (existsSync(keyPath) && existsSync(certPath) && !force) {
   process.exit(0);
 }
 
+const localDomain = () => {
+  // macOS 优先取 scutil --get LocalHostName 拼 .local；否则取 os.hostname()
+  const r = spawnSync('scutil --get LocalHostName', { encoding: 'utf8', shell: true });
+  const name = (r.stdout || '').trim();
+  if (name) return `${name}.local`;
+  const h = hostname().trim();
+  if (!h) return null;
+  return h.endsWith('.local') ? h : `${h}.local`;
+};
+
 const ip = wssHost();
-const san = `DNS:localhost,IP:127.0.0.1,IP:${ip}`;
+const mDns = localDomain();
+const dnsList = ['DNS:localhost', ...(mDns ? [`DNS:${mDns}`, `DNS:${mDns.toLowerCase()}`] : [])];
+const uniqueDns = [...new Set(dnsList)];
+const san = [...uniqueDns, 'IP:127.0.0.1', `IP:${ip}`].join(',');
 
 mkdirSync(certDir, { recursive: true });
 

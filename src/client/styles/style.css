@@ -421,6 +421,40 @@ button.stat-card.clickable { cursor: pointer; }
 .server-ip { font-size: 12.5px; font-weight: 700; color: var(--ink); word-break: break-all; }
 .server-url { font-size: 11px; color: var(--ink-soft); word-break: break-all; }
 
+/* 扫码访问二维码卡片 */
+.server-qr-card {
+  appearance: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px 7px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all .16s;
+}
+.server-qr-card:hover {
+  border-color: var(--accent);
+}
+.server-qr-card:active {
+  transform: translateY(1px);
+}
+.server-qr-card .ant-qrcode {
+  padding: 0 !important;
+}
+.server-qr-hint {
+  font-size: 10.5px;
+  color: var(--ink-faint);
+  line-height: 1.3;
+}
+.server-qr-card:hover .server-qr-hint {
+  color: var(--accent);
+}
+
 /* 访问统计：在线 / 今日 / 累计 */
 .server-metrics {
   display: grid;

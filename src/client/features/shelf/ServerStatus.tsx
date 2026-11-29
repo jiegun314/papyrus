@@ -6,6 +6,7 @@
  * 数据来源：GET /api/server-info（配置与版本）+ POST /api/server-info/heartbeat（心跳）。
  * 心跳每 30 秒一次，用于统计「在线会话数」；配置信息每 2 分钟刷新一次。
  */
+import { QRCode } from 'antd';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ServerInfo, ServerSessionStats } from '../../../shared/types';
@@ -150,6 +151,12 @@ export function ServerStatus() {
   const ipText = ips.length ? ips.map((a) => a.ip).join(' · ') : '—';
   // 当前页面地址（含协议与端口）——远端设备照此访问即可，比猜端口更可靠
   const currentUrl = window.location.origin;
+  // 扫码跳转的完整网址：若当前在本机 localhost/127.0.0.1 打开，优先替换为探测到的局域网 IP，方便手机直接扫码访问
+  const isLoopback = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+  const qrUrl =
+    isLoopback && ips[0]?.ip
+      ? `${window.location.protocol}//${ips[0].ip}${window.location.port ? `:${window.location.port}` : ''}`
+      : currentUrl;
 
   return (
     <section className="stats-group server-status" aria-label="服务器状态">
@@ -159,7 +166,7 @@ export function ServerStatus() {
         <p className="server-error">状态读取失败：{error}</p>
       ) : null}
 
-      {/* 当前 IP + 访问地址 */}
+      {/* 当前 IP + 访问地址 + 扫码二维码 */}
       <div className="server-block">
         <span className="server-label">当前 IP</span>
         <button
@@ -175,9 +182,26 @@ export function ServerStatus() {
           type="button"
           className="server-copy server-url"
           title="点击复制访问地址"
-          onClick={() => copy(currentUrl, '访问地址')}
+          onClick={() => copy(qrUrl, '访问地址')}
         >
-          {currentUrl}
+          {qrUrl}
+        </button>
+        <span className="server-label">扫码访问</span>
+        <button
+          type="button"
+          className="server-qr-card"
+          title={`扫码打开 ${qrUrl}（点击复制网址）`}
+          onClick={() => copy(qrUrl, '访问地址')}
+        >
+          <QRCode
+            value={qrUrl}
+            type="svg"
+            size={136}
+            bordered={false}
+            color="#2e4258"
+            bgColor="transparent"
+          />
+          <span className="server-qr-hint">手机扫码直达完整网址</span>
         </button>
       </div>
 
