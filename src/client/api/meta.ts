@@ -1,7 +1,17 @@
 /**
  * api/meta.ts —— 元数据接口：分类 / 标签 / 统计 / 服务器状态。
  */
-import type { Category, ServerInfo, ServerSessionStats, Stats, Tag } from '../../shared/types';
+import type {
+  BackupBundle,
+  BackupImportMode,
+  BackupImportResult,
+  Category,
+  ServerInfo,
+  ServerSessionStats,
+  Stats,
+  StorageGcResult,
+  Tag,
+} from '../../shared/types';
 import { request } from './http';
 
 /* ---------- 分类 ---------- */
@@ -53,5 +63,30 @@ export function sendHeartbeat(sessionId: string): Promise<ServerSessionStats> {
   return request<ServerSessionStats>('/api/server-info/heartbeat', {
     method: 'POST',
     body: JSON.stringify({ sessionId }),
+  });
+}
+
+/* ---------- 结构化备份与存储维护 ---------- */
+
+/** 导出完整结构化备份包（含书籍/分类/标签/书评 + 原始封面 Base64 + SHA-256 摘要） */
+export function exportBackup(): Promise<BackupBundle> {
+  return request<BackupBundle>('/api/export/backup');
+}
+
+/** 导入结构化备份包（mode: 'merge' 增量合并 | 'overwrite' 全量覆盖还原） */
+export function importBackup(
+  bundle: Partial<BackupBundle>,
+  mode: BackupImportMode
+): Promise<BackupImportResult> {
+  return request<BackupImportResult>('/api/export/import', {
+    method: 'POST',
+    body: JSON.stringify({ bundle, mode }),
+  });
+}
+
+/** 执行存储维护（SQLite WAL 刷盘 + 清理未引用的孤儿封面与电子书） */
+export function runStorageGc(): Promise<StorageGcResult> {
+  return request<StorageGcResult>('/api/export/gc', {
+    method: 'POST',
   });
 }

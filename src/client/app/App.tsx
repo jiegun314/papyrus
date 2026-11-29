@@ -66,7 +66,9 @@ export function App() {
       <header className="app-header">
         <div className="header-inner">
           <Link to="/" className="brand" title="返回书架">
-            <span className="brand-title">Papyrus</span>
+            <span className="brand-title">
+              <span className="brand-initial">P</span>apyrus
+            </span>
           </Link>
           <nav className="nav-tabs" ref={navRef}>
             {indicator ? (

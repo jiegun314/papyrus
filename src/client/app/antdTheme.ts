@@ -20,28 +20,28 @@ const SANS =
 export const antdTheme: ThemeConfig = {
   token: {
     /* 主色与语义色（= --accent / --green / --gold / --danger） */
-    colorPrimary: '#3368a0',
-    colorLink: '#3368a0',
-    colorInfo: '#3368a0',
-    colorSuccess: '#6d9c84',
-    colorWarning: '#c79a3d',
-    colorError: '#c0392b',
+    colorPrimary: '#7c68a6',
+    colorLink: '#7c68a6',
+    colorInfo: '#7c68a6',
+    colorSuccess: '#6e9887',
+    colorWarning: '#c49a52',
+    colorError: '#b85464',
 
     /* 文字（= --ink / --ink-soft / --ink-faint） */
-    colorText: '#2e4258',
-    colorTextSecondary: '#5a6d7d',
-    colorTextTertiary: '#94a1a3',
-    colorTextQuaternary: '#94a1a3',
+    colorText: '#2f2b3a',
+    colorTextSecondary: '#625d72',
+    colorTextTertiary: '#9691a6',
+    colorTextQuaternary: '#9691a6',
 
     /* 容器与背景（= --card / --bg / --bg-deep） */
-    colorBgContainer: '#ffffff',
-    colorBgElevated: '#ffffff',
-    colorBgLayout: '#f2efe7',
-    colorFillSecondary: '#e7e3d9',
+    colorBgContainer: '#fcfbfe',
+    colorBgElevated: '#fcfbfe',
+    colorBgLayout: '#f3f2f6',
+    colorFillSecondary: '#e8e6ef',
 
     /* 描边（= --line） */
-    colorBorder: '#dadbcf',
-    colorBorderSecondary: '#dadbcf',
+    colorBorder: '#dfdde8',
+    colorBorderSecondary: '#dfdde8',
 
     /* 圆角与字体（= --radius / --sans） */
     borderRadius: 8,
@@ -51,39 +51,39 @@ export const antdTheme: ThemeConfig = {
     fontSize: 14,
 
     /* 阴影（= --shadow-lg，弹层类组件用） */
-    boxShadowSecondary: '0 4px 10px rgba(46,66,88,.08), 0 20px 50px rgba(46,66,88,.16)',
+    boxShadowSecondary: '0 4px 12px rgba(47,43,58,.08), 0 20px 50px rgba(124,104,166,.16)',
   },
   components: {
     /* 分页：34px 方形按钮 · 8px 圆角 · 描边色与卡片一致（对齐 .page-btn） */
     Pagination: {
       itemSize: 34,
       itemSizeSM: 34,
-      itemBg: '#ffffff',
-      itemActiveBg: '#3368a0',
-      itemLinkBg: '#ffffff',
-      itemInputBg: '#ffffff',
+      itemBg: '#fcfbfe',
+      itemActiveBg: '#7c68a6',
+      itemLinkBg: '#fcfbfe',
+      itemInputBg: '#fcfbfe',
       borderRadius: 8,
     },
-    /* 评分：金色实心星（对齐 .stars .star.on） */
+    /* 评分：香槟暖金实心星（对齐 .stars .star.on） */
     Rate: {
-      starColor: '#c79a3d',
-      starBg: '#d8d9cd',
+      starColor: '#c49a52',
+      starBg: '#dbd8e6',
       starSize: 15,
     },
     /* 分段控件：药丸形外壳 + 白色滑块（对齐 .book-type-switch） */
     Segmented: {
-      trackBg: '#e7e3d9',
-      itemColor: '#5a6d7d',
-      itemHoverColor: '#2e4258',
-      itemSelectedBg: '#ffffff',
-      itemSelectedColor: '#2e4258',
+      trackBg: '#e8e6ef',
+      itemColor: '#625d72',
+      itemHoverColor: '#2f2b3a',
+      itemSelectedBg: '#fcfbfe',
+      itemSelectedColor: '#2f2b3a',
       trackPadding: 2,
       borderRadius: 999,
       borderRadiusSM: 999,
     },
-    /* 气泡提示：深墨底 + 白字 + 8px 圆角（对齐 .btn-tooltip） */
+    /* 气泡提示：深石板紫灰底 + 白字 + 8px 圆角（对齐 .btn-tooltip） */
     Tooltip: {
-      colorBgSpotlight: '#2e4258',
+      colorBgSpotlight: '#2f2b3a',
       colorTextLightSolid: '#ffffff',
       borderRadius: 8,
       fontSize: 12.5,

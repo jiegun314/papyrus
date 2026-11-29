@@ -14,7 +14,7 @@ import { useToast } from '../../components/Toast';
 import { useRefresh } from '../../app/refresh';
 import { BooksByFilterModal } from '../books/BooksByFilterModal';
 
-const PALETTE = ['#3368a0', '#66a3bf', '#6d9c84', '#c79a3d', '#a5774e', '#8a7bb0', '#b0769c', '#5a6b78'];
+const PALETTE = ['#7c68a6', '#7b8cde', '#6e9887', '#c49a52', '#a57c6c', '#9b7eb8', '#b0769c', '#6a6578'];
 
 export function CategoriesPage() {
   const toast = useToast();

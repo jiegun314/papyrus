@@ -8,9 +8,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { createHash } from 'node:crypto';
 import { EBOOKS_DIR } from '../db/index.js';
 import type { Book } from '../../shared/types.js';
+
+function bufferSha256Short(buf: Buffer): string {
+  return createHash('sha256').update(buf).digest('hex').slice(0, 10);
+}
 
 /** 上传后的电子书文件信息（用于前端展示 / 入库） */
 export interface EbookFileResult {
@@ -44,9 +48,13 @@ function extensionFor(mimeType: string, originalName?: string): string {
   return m ? `.${m[1].toLowerCase()}` : '.bin';
 }
 
-/** 清理文件名中的非法字符 */
+/** 清理文件名中的非法字符（保留中文、英文字母、数字、._-，兼顾可读性与跨平台安全） */
 function sanitize(name: string): string {
-  return name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const cleaned = name
+    .replace(/[^a-zA-Z0-9\u4e00-\u9fa5._-]/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^[._-]+|[._-]+$/g, '');
+  return cleaned.slice(0, 80) || 'book';
 }
 
 /** Windows 等系统不允许出现在文件名中的字符（保留中文、[]()、空格、点、顿号等） */
@@ -71,7 +79,7 @@ export function buildEbookDownloadName(book: Book, filename: string): string {
 
 /**
  * 保存用户上传的电子书文件（二进制体）到本地。
- * 文件名以原始文件名做基底并附加随机后缀，避免覆盖已有文件；失败返回 null。
+ * 文件名保留安全的中英文原始文件名，并附加内容 SHA-256 哈希前缀（相同内容自动去重）；失败返回 null。
  */
 export function saveEbookFile(
   buf: Buffer,
@@ -81,10 +89,13 @@ export function saveEbookFile(
   if (!buf || !Buffer.isBuffer(buf) || buf.length === 0) return null;
   const ext = extensionFor(mimeType, originalName);
   const base = sanitize((originalName || 'book').replace(/\.[^.]+$/, '')) || 'book';
-  const filename = `${base}-${randomUUID().slice(0, 8)}${ext}`;
+  const hash = bufferSha256Short(buf);
+  const filename = `${base}-${hash}${ext}`;
   const target = path.join(EBOOKS_DIR, filename);
   try {
-    fs.writeFileSync(target, buf);
+    if (!fs.existsSync(target)) {
+      fs.writeFileSync(target, buf);
+    }
     return {
       ebookPath: `/ebooks/${filename}`,
       ebookFilename: originalName || filename,

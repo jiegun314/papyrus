@@ -325,3 +325,71 @@ export interface SnapshotData {
   tags: Tag[];
   stats: Stats;
 }
+
+/* ---------- 结构化自包含备份（方案 B：JSON + 原始封面 + SHA-256 校验） ---------- */
+
+/** 备份包内单个封面文件的自包含描述（支持去重与 SHA-256 完整性校验） */
+export interface BackupCoverAsset {
+  /** 原相对路径，如 /covers/1000445.jpg */
+  path: string;
+  /** 文件名，如 1000445.jpg */
+  filename: string;
+  /** MIME 类型，如 image/jpeg */
+  mimeType: string;
+  /** 文件字节大小 */
+  size: number;
+  /** 完整 SHA-256 十六进制摘要（导入时用于校验完整性与内容去重） */
+  sha256: string;
+  /** Base64 编码的原始图片二进制 */
+  base64: string;
+}
+
+/** 结构化完整备份包（papyrus-backup-YYYYMMDD.json） */
+export interface BackupBundle {
+  /** 固定格式标识 */
+  format: 'papyrus-backup-v1';
+  /** 导出时间（ISO） */
+  exportedAt: string;
+  /** 导出时的应用版本 */
+  appVersion: string;
+  /** 导出前自动执行的维护摘要（WAL 刷盘 + 孤儿文件 GC） */
+  maintenance?: {
+    walCheckpointed: boolean;
+    removedOrphanCovers: number;
+    removedOrphanEbooks: number;
+  };
+  /** 全部分类 */
+  categories: Category[];
+  /** 全部标签 */
+  tags: Tag[];
+  /** 全部书籍（含 category / tags / reviews 完整关联） */
+  books: Book[];
+  /** 数据库中实际引用的原始高清封面集合（按路径去重，带 SHA-256 校验） */
+  covers: BackupCoverAsset[];
+}
+
+/** 导入模式：merge = 增量合并（按豆瓣ID/ASIN/OL Key/ISBN/书名自动去重合并）；overwrite = 全量覆盖还原 */
+export type BackupImportMode = 'merge' | 'overwrite';
+
+/** 备份导入结果统计 */
+export interface BackupImportResult {
+  mode: BackupImportMode;
+  totalInBundle: number;
+  insertedBooks: number;
+  updatedBooks: number;
+  skippedBooks: number;
+  restoredCovers: number;
+  verifiedCoverHashes: number;
+  createdCategories: number;
+  createdTags: number;
+  addedReviews: number;
+  removedOrphanCovers: number;
+}
+
+/** 存储维护（孤儿文件清理 + WAL 刷盘）结果 */
+export interface StorageGcResult {
+  walCheckpointed: boolean;
+  removedOrphanCovers: number;
+  removedOrphanEbooks: number;
+  freedBytes: number;
+}

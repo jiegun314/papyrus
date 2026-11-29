@@ -198,7 +198,7 @@ export function ServerStatus() {
             type="svg"
             size={136}
             bordered={false}
-            color="#2e4258"
+            color="#2f2b3a"
             bgColor="transparent"
           />
           <span className="server-qr-hint">手机扫码直达完整网址</span>

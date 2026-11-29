@@ -1,8 +1,8 @@
 /* ============================================================
-   Papyrus 样式 —— 温暖纸本风，书架主题
+   Papyrus 样式 —— 雾灰与鸢尾淡紫（Misty Iris & Warm Slate）书房主题
    ============================================================ */
 
-/* 品牌标题字体：Cinzel Decorative（古典罗马体，大写带装饰性花饰）。
+/* 品牌标题字体：Cinzel Decorative（古典罗马碑刻体，大写带装饰性花饰）。
    自托管 woff2（latin 子集，约 15KB），不依赖外部 CDN，局域网 / 离线同样可用；
    授权 SIL Open Font License 1.1，见 assets/fonts/OFL.txt。 */
 @font-face {
@@ -15,25 +15,38 @@
     U+02DC, U+2000-206F, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 
+/* 西文与数字古典衬线体：Cormorant Garamond（可变字重 600~700，自托管 woff2 约 37KB）。
+   用于统计大数字、西文书名与出版信息，与 Cinzel Decorative 同属古典人文主义衬线脉络。 */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('../assets/fonts/cormorant-garamond-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  --bg: #f2efe7;
-  --bg-deep: #e7e3d9;
-  --card: #ffffff;
-  --ink: #2e4258;
-  --ink-soft: #5a6d7d;
-  --ink-faint: #94a1a3;
-  --accent: #3368a0;
-  --accent-dark: #2a527e;
-  --accent-soft: #dbe8f0;
-  --teal: #66a3bf;
-  --green: #6d9c84;
-  --danger: #c0392b;
-  --gold: #c79a3d;
-  --line: #dadbcf;
-  --shadow: 0 1px 2px rgba(46,66,88,.05), 0 6px 20px rgba(46,66,88,.07);
-  --shadow-lg: 0 4px 10px rgba(46,66,88,.08), 0 20px 50px rgba(46,66,88,.16);
+  --bg: #f3f2f6;
+  --bg-deep: #e8e6ef;
+  --card: #fcfbfe;
+  --ink: #2f2b3a;
+  --ink-soft: #625d72;
+  --ink-faint: #9691a6;
+  --accent: #7c68a6;
+  --accent-dark: #64518c;
+  --accent-soft: #ebe6f5;
+  --teal: #7b8cde;
+  --green: #6e9887;
+  --danger: #b85464;
+  --gold: #c49a52;
+  --line: #dfdde8;
+  --shadow: 0 1px 2px rgba(47, 43, 58, .05), 0 6px 20px rgba(124, 104, 166, .07);
+  --shadow-lg: 0 4px 12px rgba(47, 43, 58, .08), 0 20px 50px rgba(124, 104, 166, .16);
   --radius: 12px;
-  --serif: "Songti SC","Noto Serif SC","STSong",Georgia,"Times New Roman",serif;
+  --serif: "Cormorant Garamond","Songti SC","Noto Serif SC","STSong",Georgia,"Times New Roman",serif;
   --sans: -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
   --script: "Snell Roundhand","Apple Chancery","Brush Script MT","Segoe Script","Lucida Handwriting",cursive;
 }
@@ -57,10 +70,12 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  /* 导航行使用独立底色，与主页面（--bg）明确区分 */
-  background-color: var(--card);
+  /* 导航行使用半透明毛玻璃底色，与主页面（--bg）明确区分且透出淡淡书墙微光 */
+  background-color: rgba(252, 251, 254, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(46,66,88,.04);
+  box-shadow: 0 1px 3px rgba(47, 43, 58, .04);
 }
 /* 顶部三栏：左 logo ／ 中导航 ／ 右操作。
    左右两栏等宽伸缩（flex: 1 1 0），中间栏取自身宽度，
@@ -89,9 +104,12 @@ body {
   font-weight: 700;
   font-size: 30px;
   line-height: 1;
-  letter-spacing: .3px;
+  letter-spacing: .5px;
   color: var(--ink);
   white-space: nowrap;
+}
+.brand-initial {
+  color: var(--accent);
 }
 @media (max-width: 640px) {
   .brand-title { font-size: 25px; }
@@ -106,7 +124,7 @@ body {
   bottom: 0;
   border-radius: 8px;
   background: var(--accent);
-  box-shadow: 0 2px 8px rgba(51,104,160,.28);
+  box-shadow: 0 2px 10px rgba(124, 104, 166, .30);
   transition:
     transform .26s cubic-bezier(.4, 0, .2, 1),
     width .26s cubic-bezier(.4, 0, .2, 1);
@@ -163,7 +181,7 @@ body {
 .btn-ghost { border: none; background: transparent; color: var(--ink-soft); }
 .btn-ghost:hover { color: var(--accent); background: transparent; }
 .btn-danger { color: var(--danger); }
-.btn-danger:hover { border-color: var(--danger); color: var(--danger); background: #fdf0ee; }
+.btn-danger:hover { border-color: var(--danger); color: var(--danger); background: #faeff1; }
 .btn-sm { padding: 4px 10px; font-size: 13px; border-radius: 8px; }
 .btn-block { width: 100%; }
 /* 带 Lucide 图标的按钮：图标与文字同行且垂直居中 */
@@ -331,11 +349,12 @@ button.stat-card.clickable { cursor: pointer; }
 
 /* 右侧：彩色数字，垂直水平居中，与左侧文案同一水平线 */
 .stat-card .stat-num {
-  font-size: 27px;
-  font-weight: 800;
+  font-size: 29px;
+  font-weight: 700;
   font-family: var(--serif);
   color: var(--accent);
   line-height: 1;
+  letter-spacing: 0.01em;
 }
 .stat-card .stat-num.teal { color: var(--teal); }
 .stat-card .stat-num.green { color: var(--green); }
@@ -366,7 +385,7 @@ button.stat-card.clickable { cursor: pointer; }
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(to right, var(--line), rgba(218, 219, 207, 0));
+  background: linear-gradient(to right, var(--line), rgba(223, 221, 232, 0));
 }
 /* 分组标题：小号字距标题 + 右侧延伸线 */
 .stats-group-title {
@@ -592,7 +611,7 @@ button.stat-card.clickable { cursor: pointer; }
   transition: border-color .16s, color .16s, box-shadow .16s;
 }
 .side-toggle:hover { border-color: var(--accent); color: var(--accent); }
-.side-toggle:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(51,104,160,.12); outline: none; }
+.side-toggle:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 104, 166, .14); outline: none; }
 /* 已收起时保持高亮，提示当前处于「精简视图」 */
 .side-toggle.is-hidden { border-color: var(--accent); color: var(--accent); }
 .side-toggle-icon { display: inline-flex; align-items: center; justify-content: center; }
@@ -608,7 +627,7 @@ button.stat-card.clickable { cursor: pointer; }
   transition: border-color .16s, box-shadow .16s;
   font-family: var(--sans);
 }
-.search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(51,104,160,.12); }
+.search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 104, 166, .14); }
 .search-box .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); display: inline-flex; color: var(--ink-faint); pointer-events: none; }
 .search-box .search-clear {
   position: absolute;
@@ -671,7 +690,7 @@ button.stat-card.clickable { cursor: pointer; }
 .filter-sort-dir:hover { border-color: var(--ink-faint); }
 .filter-select-trigger.is-open,
 .filter-select-trigger:focus-visible,
-.filter-sort-dir:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(51,104,160,.12); }
+.filter-sort-dir:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 104, 166, .14); }
 .filter-select-trigger.is-active { border-color: var(--accent); }
 .filter-sort-dir {
   /* 方向按钮只需完整包住「降序 / 升序 + 箭头」，不跟随下拉的固定最小宽度 */
@@ -742,7 +761,7 @@ button.stat-card.clickable { cursor: pointer; }
   transition: background-color .12s;
 }
 .filter-select-option:hover { background: rgba(0,0,0,.05); }
-.filter-select-option.is-selected { background: rgba(51,104,160,.12); color: var(--accent); }
+.filter-select-option.is-selected { background: rgba(124, 104, 166, .14); color: var(--accent); }
 .filter-select-option-label { white-space: nowrap; }
 
 /* ---------- 排序组（字段下拉 + 方向按钮合成一个控件） ---------- */
@@ -787,7 +806,7 @@ button.stat-card.clickable { cursor: pointer; }
 .filter-sort-group .filter-select-trigger:focus-visible,
 .filter-sort-group .filter-sort-dir:focus-visible {
   border: 0;
-  box-shadow: inset 0 0 0 3px rgba(51,104,160,.18);
+  box-shadow: inset 0 0 0 3px rgba(124, 104, 166, .20);
 }
 
 .tag-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -960,13 +979,13 @@ button.stat-card.clickable { cursor: pointer; }
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: rgba(90,109,125,.78);
+  background: rgba(98, 93, 114, .82);
   backdrop-filter: blur(4px);
 }
-/* 阅读状态配色：未读=灰 / 阅读中=蓝 / 已读=绿 / 放弃=红 */
-.book-cover .reading-badge.reading { background: rgba(102,163,191,.92); }
-.book-cover .reading-badge.read { background: rgba(109,156,132,.92); }
-.book-cover .reading-badge.abandoned { background: rgba(192,57,43,.85); }
+/* 阅读状态配色：未读=雾灰紫 / 阅读中=矢车菊蓝紫 / 已读=鼠尾草灰绿 / 放弃=干枯玫瑰红 */
+.book-cover .reading-badge.reading { background: rgba(123, 140, 222, .92); }
+.book-cover .reading-badge.read { background: rgba(110, 152, 135, .92); }
+.book-cover .reading-badge.abandoned { background: rgba(184, 84, 100, .88); }
 
 .book-meta { padding: 10px 4px 0; }
 .book-title-line { display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
@@ -983,12 +1002,14 @@ button.stat-card.clickable { cursor: pointer; }
   font-family: var(--serif);
   font-size: 15px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.38;
+  letter-spacing: 0.015em;
+  font-feature-settings: "palt" 1;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 2.7em;
+  min-height: 2.76em;
 }
 .book-author { font-size: 13px; color: var(--ink-soft); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .book-rating { display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--gold); margin-top: 3px; min-height: 1.6em; }
@@ -1005,7 +1026,7 @@ button.stat-card.clickable { cursor: pointer; }
   line-height: 1.3;
   color: #fff;
   background: var(--teal);
-  box-shadow: 0 0 0 1px rgba(102,163,191,.4);
+  box-shadow: 0 0 0 1px rgba(123, 140, 222, .38);
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -1056,7 +1077,7 @@ button.stat-card.clickable { cursor: pointer; }
   outline: none;
   font-family: var(--sans);
 }
-.add-form input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(51,104,160,.12); }
+.add-form input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 104, 166, .14); }
 /* 原生颜色输入：去掉默认边框，只让内层色块显示为一个小圆 */
 .add-form input[type="color"] {
   width: 30px;
@@ -1078,7 +1099,7 @@ button.stat-card.clickable { cursor: pointer; }
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(40,52,66,.45);
+  background: rgba(47, 43, 58, .45);
   backdrop-filter: blur(3px);
   display: flex;
   align-items: flex-start;
@@ -1149,7 +1170,7 @@ button.stat-card.clickable { cursor: pointer; }
 }
 .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(51,104,160,.12);
+  box-shadow: 0 0 0 3px rgba(124, 104, 166, .14);
 }
 /* 单行控件统一「确定高度」。
    原生 <select> 的固有高度各引擎并不一致：Safari 会直接忽略垂直内边距（控件明显比输入框矮）、
@@ -1252,7 +1273,7 @@ button.stat-card.clickable { cursor: pointer; }
   aspect-ratio: 2 / 3;
   border-radius: 10px;
   overflow: hidden;
-  background: linear-gradient(145deg, #ecebe0, #d7e1dc);
+  background: linear-gradient(145deg, #edeaf4, #dfdce9);
   box-shadow: var(--shadow);
   display: flex;
   align-items: center;
@@ -1261,7 +1282,7 @@ button.stat-card.clickable { cursor: pointer; }
 .book-detail .detail-cover img { width: 100%; height: 100%; object-fit: cover; }
 .book-detail .detail-cover .cover-fallback { display: flex; align-items: center; justify-content: center; opacity: .5; }
 .book-detail .detail-cover.cover-retry { position: relative; cursor: pointer; }
-.book-detail .detail-cover.cover-retry:hover { box-shadow: 0 0 0 3px rgba(102,163,191,.35), var(--shadow); }
+.book-detail .detail-cover.cover-retry:hover { box-shadow: 0 0 0 3px rgba(124, 104, 166, .32), var(--shadow); }
 .book-detail .detail-cover.cover-retry::after {
   content: '点击重新下载封面';
   position: absolute;
@@ -1286,7 +1307,7 @@ button.stat-card.clickable { cursor: pointer; }
   padding-top: 18px;
   border-top: 1px dashed var(--line);
 }
-.detail-title { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.3; margin-top: 8px; }
+.detail-title { font-family: var(--serif); font-size: 24px; font-weight: 700; line-height: 1.32; letter-spacing: 0.015em; font-feature-settings: "palt" 1; margin-top: 8px; }
 .detail-subtitle { color: var(--ink-soft); font-size: 14.5px; margin-top: 4px; }
 
 /* 书籍载体类型标签（详情标题前，实体书 / 电子书） */
@@ -1361,7 +1382,7 @@ button.stat-card.clickable { cursor: pointer; }
 
 /* 星级评分 */
 /* 星级评分：改用 antd Rate，这里把外观对齐原自研星星
-   （5 颗 15px 星 · 间距 3px · 未选中 #d8d9cd · 选中金色；图形仍是 Lucide Star） */
+   （5 颗 15px 星 · 间距 3px · 未选中 #dbd8e6 · 选中金色；图形仍是 Lucide Star） */
 .stars.ant-rate {
   --star-size: 18px;
   display: inline-flex;
@@ -1370,7 +1391,7 @@ button.stat-card.clickable { cursor: pointer; }
   height: var(--star-size);   /* 行高精确等于星星尺寸，避免 antd 行盒多出 2px */
   line-height: 1;
   font-size: var(--star-size);
-  color: #d8d9cd;
+  color: #dbd8e6;
 }
 /* li 改为 flex，消除 inline 盒带来的行距，星条高度精确等于星星高度（15px） */
 .stars.ant-rate .ant-rate-star {
@@ -1403,8 +1424,8 @@ button.stat-card.clickable { cursor: pointer; }
 
 .toast-root { position: fixed; bottom: 84px; right: 24px; z-index: 300; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 .toast {
-  background: #2e4258;
-  color: #f2efe7;
+  background: var(--ink);
+  color: var(--bg);
   padding: 11px 18px;
   border-radius: 10px;
   font-size: 14px;
@@ -1471,7 +1492,7 @@ button.stat-card.clickable { cursor: pointer; }
   align-items: center;
 }
 .douban-item:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-1px); }
-.douban-item img { width: 52px; height: 72px; object-fit: cover; border-radius: 5px; background: #e9ebdf; flex-shrink: 0; }
+.douban-item img { width: 52px; height: 72px; object-fit: cover; border-radius: 5px; background: var(--bg-deep); flex-shrink: 0; }
 .douban-item .db-title { font-weight: 700; font-family: var(--serif); font-size: 15px; }
 .douban-item .db-meta { font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
 .douban-item .db-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
@@ -1488,7 +1509,7 @@ button.stat-card.clickable { cursor: pointer; }
   padding: 16px;
   margin-top: 14px;
 }
-.preview-panel .pv-cover { aspect-ratio: 2/3; border-radius: 8px; overflow: hidden; background: #e9ebdf; display: flex; align-items: center; justify-content: center; }
+.preview-panel .pv-cover { aspect-ratio: 2/3; border-radius: 8px; overflow: hidden; background: var(--bg-deep); display: flex; align-items: center; justify-content: center; }
 .preview-panel .pv-cover img { width: 100%; height: 100%; object-fit: cover; }
 .preview-panel .pv-info { font-size: 13.5px; display: flex; flex-direction: column; gap: 4px; }
 .preview-panel .pv-title { font-family: var(--serif); font-size: 17px; font-weight: 700; }
@@ -1809,7 +1830,7 @@ button.stat-card.clickable { cursor: pointer; }
 }
 .btn-link:hover { background: var(--bg-deep); text-decoration: underline; }
 .btn-link.danger { color: var(--danger); }
-.btn-link.danger:hover { background: #fdf0ee; }
+.btn-link.danger:hover { background: #faeff1; }
 
 /* 标签 / 分类管理列表 */
 .meta-list { display: flex; flex-direction: column; gap: 10px; }
@@ -2035,7 +2056,7 @@ button.stat-card.clickable { cursor: pointer; }
 /* 箭头相对气泡右缘的位置对齐原自研气泡（right: 15px） */
 .ant-tooltip-placement-bottomRight > .ant-tooltip-arrow { right: 15px; }
 
-/* ---------- 离线快照面板（位于「阅读状态」与「服务器」之间） ---------- */
+/* ---------- 备份与离线快照面板（位于「阅读状态」与「服务器」之间） ---------- */
 
 .snapshot-panel { gap: 8px; }
 .snapshot-hint {
@@ -2043,11 +2064,16 @@ button.stat-card.clickable { cursor: pointer; }
   line-height: 1.55;
   color: var(--ink-faint);
 }
+.backup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
 .snapshot-btn {
   width: 100%;
-  min-height: 38px;
-  padding: 8px 12px;
-  font-size: 13px;
+  min-height: 36px;
+  padding: 7px 11px;
+  font-size: 12.5px;
 }
 .snapshot-progress { display: flex; flex-direction: column; gap: 5px; }
 .snapshot-progress-track {
@@ -2065,6 +2091,86 @@ button.stat-card.clickable { cursor: pointer; }
 }
 .snapshot-progress-text { font-size: 11px; color: var(--ink-faint); }
 .snapshot-result { font-size: 11px; color: var(--ink-faint); }
+
+/* 备份导入弹窗 */
+.backup-import-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.backup-summary-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.backup-summary-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.backup-summary-row .k {
+  flex: none;
+  color: var(--ink-faint);
+}
+.backup-summary-row .v {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  word-break: break-all;
+}
+.backup-mode-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.backup-mode-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: border-color .16s, background .16s;
+}
+.backup-mode-option input[type="radio"] {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+.backup-mode-option.active {
+  border-color: var(--accent);
+  background: rgba(124, 104, 166, 0.06);
+}
+.backup-mode-option.active.danger {
+  border-color: var(--danger);
+  background: rgba(184, 84, 100, 0.06);
+}
+.backup-mode-option.active.danger input[type="radio"] {
+  accent-color: var(--danger);
+}
+.backup-mode-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.backup-mode-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.backup-mode-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
 
 /* ---------- 离线快照（只读）模式 ---------- */
 /* body.snapshot-mode 由 main.tsx 在检测到内嵌快照数据时加上。

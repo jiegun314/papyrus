@@ -48,25 +48,35 @@ open http://localhost:5173
 
 > 📱 若要在**安卓真机上启用「扫码识别 ISBN」**（调起摄像头），需要让开发服务器以 **HTTPS** 提供页面 —— 具体见下文「HTTPS 与摄像头扫码（开发 & 正式）」。
 
-## 🏷️ v0.2.9 发布说明
+## 🏷️ v0.3.0 发布说明
 
-> 本版新增**服务器访问地址二维码**与**本机 `.local` mDNS 域名证书支持**，解决局域网 IP 不固定时手机访问需频繁手动输入新地址的问题。
+> 本版带来两大核心升级：**结构化全量备份与恢复（含原始高清封面、SHA-256 校验与孤儿文件自动回收）**，以及全新的**「雾灰与鸢尾淡紫（Misty Iris & Warm Slate）」**视觉主题与古典衬线字体升级。
 
 ### 本版更新
 
-- **服务器面板新增「扫码访问」二维码**：左侧「服务器」状态面板在「访问地址」下方新增矢量二维码卡片（复用 Ant Design `QRCode` SVG 渲染，配深墨色与暖纸卡片边框）。
-  - **智能替换为局域网可访问地址**：当在服务端本机通过 `localhost` 或 `127.0.0.1` 打开页面时，自动把「访问地址」与二维码的目标地址替换为后端实时探测到的首选**局域网 IP**（含当前协议与端口），避免手机扫出 `localhost` 无法访问；若已通过局域网 IP 或 `.local` 域名打开，则保持当前 `window.location.origin`。
-  - **动态跟随 IP 更新**：随服务器状态轮询自动更新，IP 变动后手机直接扫码即可打开新网址；点击二维码卡片同样可一键复制完整网址。
-- **自签名 HTTPS 证书自动纳入 `.local` 本地域名（mDNS）**：`npm run certs`（`scripts/gen-certs.mjs`）生成本地证书时，自动检测 macOS `LocalHostName` / 系统主机名并将 `<主机名>.local`（大小写）一并写入证书 SAN 列表，支持在局域网内通过固定 `.local` 域名进行 HTTPS 访问与摄像头扫码。
+- **结构化自包含备份导出与导入恢复（新增）**：书架左侧「离线快照」模块升级为**「备份与快照」**，新增「导出完整备份」与「导入恢复备份」。
+  - **自包含结构化格式（`papyrus-backup-v1`）**：单个 `.json` 备份包完整囊括全部分类、标签、书籍（含书评与关联）以及所有被引用的**原始高清封面**（Base64 内嵌 + 64 位 SHA-256 摘要）。
+  - **支持两种导入恢复模式**：
+    - **增量合并（`merge`，推荐）**：保留现有书库，按 `doubanId` → `amazonAsin` → `openLibraryKey` → `isbn13` → `书名+作者` 智能识别已存在书籍，自动补齐缺失字段、合并分类与标签、追加不重复的书评。
+    - **全量覆盖还原（`overwrite`）**：在单个 SQLite 原子事务中清空当前库并 100% 还原为备份包的状态。
+  - **底层数据与存储 4 项优化**：
+    1. **可读化中英文文件名**：上传封面与电子书的 `sanitize()` 保留中文字符（`\u4e00-\u9fa5`），告别全下划线文件名；
+    2. **孤儿文件自动垃圾回收（Orphan Files GC）**：导出备份前与导入完成后自动扫描 `data/covers/` 与 `data/ebooks/`，清理未被数据库引用的残留文件（同时提供 `POST /api/export/gc` 接口）；
+    3. **SHA-256 内容哈希去重与完整性校验**：上传文件以内容 SHA-256 短哈希命名防重复落盘；备份导入时逐张校验封面 SHA-256 防损坏；
+    4. **SQLite WAL 安全刷盘**：导出前与导入后自动执行 `PRAGMA wal_checkpoint(TRUNCATE)`，确保 `data/papyrus.db` 主库单文件随时处于 100% 完整一致状态。
+- **「雾灰与鸢尾淡紫」全局主题与字体升级**：
+  - **莫兰迪灰紫调色板**：页面背景升级为珍珠雾灰 `#f3f2f6` + 薰衣草浅灰 `#e8e6ef`，卡片容器为微紫象牙白 `#fcfbfe`，主文字为深石板紫灰 `#2f2b3a`，主强调色为莫兰迪鸢尾紫 `#7c68a6`；阅读状态与星标同步协调为矢车菊蓝紫 `#7b8cde`、鼠尾草灰绿 `#6e9887`、香槟暖金 `#c49a52` 与干枯玫瑰红 `#b85464`。
+  - **顶栏毛玻璃与弥散阴影**：顶部吸顶导航栏启用 `backdrop-filter: blur(12px)` 半透明毛玻璃，卡片阴影融入微弱鸢尾紫晕染；左上角 `Papyrus` 首字母 `P` 以鸢尾紫点亮，站点图标 `favicon.svg` 同步焕新。
+  - **自托管 `Cormorant Garamond` 古典衬线字体**：新增自托管 `cormorant-garamond-latin.woff2`（约 37KB，离线快照自动内联）置于 `--serif` 首位，负责统计大数字与西文书名排版，与品牌标题 `Cinzel Decorative` 浑然一体。
 
-> 历史版本（v0.1.0 / v0.2.0 / v0.2.5 / v0.2.6 / v0.2.7 / v0.2.8）见 GitHub Releases。
+> 历史版本（v0.1.0 / v0.2.0 / v0.2.5 / v0.2.6 / v0.2.7 / v0.2.8 / v0.2.9）见 GitHub Releases。
 
 ### 获取发布包
 
 | 产物 | 说明 |
 |---|---|
-| 源码归档 *Source code*（tar.gz / zip） | GitHub 在 `v0.2.9` 标签自动生成，**不含 `dist/`，需自行构建** |
-| 预构建包 `papyrus-v0.2.9.tar.gz` | 源码 + `dist/`（含 `npm run build` 产物），**仍需 `npm install` 安装依赖**，可跳过构建 |
+| 源码归档 *Source code*（tar.gz / zip） | GitHub 在 `v0.3.0` 标签自动生成，**不含 `dist/`，需自行构建** |
+| 预构建包 `papyrus-v0.3.0.tar.gz` | 源码 + `dist/`（含 `npm run build` 产物），**仍需 `npm install` 安装依赖**，可跳过构建 |
 
 > ⚠️ 依赖中的 `better-sqlite3` 是**原生模块**，因此发布包**不包含 `node_modules`**，请在目标机器上重新 `npm install`；13.x 起该包自带全平台预编译产物（Node-API），安装时无需本地编译工具链。
 
@@ -74,7 +84,7 @@ open http://localhost:5173
 
 ```bash
 # 1. 解压（任选其一）
-tar -xzf papyrus-v0.2.9.tar.gz && cd papyrus-v0.2.9
+tar -xzf papyrus-v0.3.0.tar.gz && cd papyrus-v0.3.0
 # 或：下载 GitHub 的「Source code (tar.gz)」自动归档后解压
 
 # 2. 安装依赖（Node.js ≥ 24，建议 24 LTS / 26）
@@ -503,6 +513,9 @@ papyrus/
 | DELETE | `/api/tags/:id` | 删除标签 |
 | GET | `/api/stats` | 统计概览（含总量 / 载体 / 阅读状态分布） |
 | GET | `/api/export/data` | 导出离线快照所需的整库数据（书籍 + 分类 + 标签 + 统计），供前端组装单文件 HTML |
+| GET | `/api/export/backup` | 导出结构化自包含备份包（含全部数据 + 原始高清封面 Base64 + SHA-256 校验，导出前自动执行 WAL 刷盘与孤儿文件清理） |
+| POST | `/api/export/import` | 导入结构化备份包，body `{ bundle, mode: 'merge' \| 'overwrite' }`（校验封面 SHA-256） |
+| POST | `/api/export/gc` | 执行存储维护（SQLite WAL checkpoint + 清理未引用的孤儿封面与电子书） |
 | GET | `/api/server-info` | 服务器状态（局域网 IP / 端口 / 运行环境 / 模块版本 / 访问统计） |
 | POST | `/api/server-info/heartbeat` | 访问心跳 `{ sessionId }`，返回在线 / 今日 / 累计访问数 |
 

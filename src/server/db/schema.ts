@@ -198,13 +198,13 @@ export const reviews = sqliteTable(
 
 /** 默认分类（首次启动时写入） */
 export const DEFAULT_CATEGORIES: { name: string; color: string }[] = [
-  { name: '小说', color: '#3368a0' },
-  { name: '文学', color: '#8a7bb0' },
-  { name: '历史', color: '#a5774e' },
-  { name: '科技', color: '#66a3bf' },
+  { name: '小说', color: '#7c68a6' },
+  { name: '文学', color: '#9b7eb8' },
+  { name: '历史', color: '#a57c6c' },
+  { name: '科技', color: '#7b8cde' },
   { name: '艺术', color: '#b0769c' },
-  { name: '生活', color: '#c79a3d' },
-  { name: '其他', color: '#5a6b78' },
+  { name: '生活', color: '#c49a52' },
+  { name: '其他', color: '#6a6578' },
 ];
 
 

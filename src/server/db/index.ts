@@ -186,6 +186,23 @@ export function closeDb(): void {
 }
 
 /**
+ * 获取底层 better-sqlite3 Database 实例（用于执行事务、WAL checkpoint、在线热备份等）。
+ */
+export function getRawDb(): Database.Database {
+  getDb();
+  return raw!;
+}
+
+/**
+ * 执行 SQLite WAL checkpoint(TRUNCATE)，把 -wal 日志中的全部数据刷入主库 papyrus.db 并截断日志，
+ * 保证主库文件在磁盘上处于 100% 完整一致的状态。
+ */
+export function checkpointDb(): void {
+  const r = getRawDb();
+  r.pragma('wal_checkpoint(TRUNCATE)');
+}
+
+/**
  * 将 Drizzle 查询返回的行（camelCase 属性名）转换为前端 Book 对象。
  * 统一处理字段映射与 authors JSON 字符串解析。
  */
